@@ -1162,3 +1162,298 @@ Git comparison base: `837aa112e57810c183d6dc6215f964a443f32666` (`onemindos/omos
 | argocd | platform-vaultwarden | github.com/onemindos/omos.git | platform/vaultwarden |  | main |
 | argocd | platform-volsync | backube.github.io/helm-charts/ |  | volsync | 0.16.0 |
 | argocd | platform-volume-backups | github.com/onemindos/omos.git | platform/backups/volsync |  | main |
+
+## Live recheck and additional dependencies
+
+Follow-up captured 2026-11-28T03:23:53-05:00. Across the original queried API types, only Pod and Job identities changed since the first capture. The exact workload-controller, service, ingress, Argo Application, and volume-claim identity sets matched. Node hostnames are excluded. The named node pools were read from the DigitalOcean cluster API; this is not an account-wide DigitalOcean asset inventory.
+
+## Recheck scope (26)
+
+| API resource | Observed objects |
+| --- | --- |
+| accounts.jetstream.nats.io | 0 |
+| apiservices.apiregistration.k8s.io | 57 |
+| backupstoragelocations.velero.io | 1 |
+| certificates.cert-manager.io | 4 |
+| clusterissuers.cert-manager.io | 0 |
+| consumers.jetstream.nats.io | 0 |
+| csidrivers.storage.k8s.io | 1 |
+| databaseroles.postgresql.cnpg.io | 0 |
+| databases.postgresql.cnpg.io | 9 |
+| dnsconfigs.tailscale.com | 0 |
+| horizontalpodautoscalers.autoscaling | 0 |
+| ingressclasses.networking.k8s.io | 2 |
+| issuers.cert-manager.io | 3 |
+| networkpolicies.networking.k8s.io | 128 |
+| nodes | 1 |
+| poddisruptionbudgets.policy | 19 |
+| podtemplates | 0 |
+| proxyclasses.tailscale.com | 1 |
+| proxygrouppolicies.tailscale.com | 0 |
+| publications.postgresql.cnpg.io | 0 |
+| restores.velero.io | 0 |
+| storageclasses.storage.k8s.io | 4 |
+| subscriptions.postgresql.cnpg.io | 0 |
+| tailnets.tailscale.com | 0 |
+| volumesnapshotclasses.snapshot.storage.k8s.io | 2 |
+| volumesnapshotlocations.velero.io | 0 |
+
+## Additional deployment dependencies (231)
+
+| API resource | Namespace | Name |
+| --- | --- | --- |
+| apiservices.apiregistration.k8s.io |  | v1. |
+| apiservices.apiregistration.k8s.io |  | v1.acme.cert-manager.io |
+| apiservices.apiregistration.k8s.io |  | v1.admissionregistration.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.apiextensions.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.apps |
+| apiservices.apiregistration.k8s.io |  | v1.authentication.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.authorization.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.autoscaling |
+| apiservices.apiregistration.k8s.io |  | v1.barmancloud.cnpg.io |
+| apiservices.apiregistration.k8s.io |  | v1.batch |
+| apiservices.apiregistration.k8s.io |  | v1.cert-manager.io |
+| apiservices.apiregistration.k8s.io |  | v1.certificates.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.clickhouse-keeper.altinity.com |
+| apiservices.apiregistration.k8s.io |  | v1.clickhouse.altinity.com |
+| apiservices.apiregistration.k8s.io |  | v1.coordination.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.discovery.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.events.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.flowcontrol.apiserver.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.gateway.networking.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v1.monitoring.coreos.com |
+| apiservices.apiregistration.k8s.io |  | v1.networking.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.node.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.onepassword.com |
+| apiservices.apiregistration.k8s.io |  | v1.policies.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v1.policy |
+| apiservices.apiregistration.k8s.io |  | v1.postgresql.cnpg.io |
+| apiservices.apiregistration.k8s.io |  | v1.rbac.authorization.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.reports.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v1.resource.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.scheduling.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.snapshot.storage.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.storage.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1.velero.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.aquasecurity.github.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.argoproj.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.bitnami.com |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.dataplane-operator.doks.digitalocean.com |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.externaldns.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.monitoring.coreos.com |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.policies.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.readiness.node.x-k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.tailscale.com |
+| apiservices.apiregistration.k8s.io |  | v1alpha1.volsync.backube |
+| apiservices.apiregistration.k8s.io |  | v1alpha2.gateway.networking.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1alpha2.wgpolicyk8s.io |
+| apiservices.apiregistration.k8s.io |  | v1beta1.gateway.networking.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1beta1.metrics.k8s.io |
+| apiservices.apiregistration.k8s.io |  | v1beta1.policies.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v1beta2.jetstream.nats.io |
+| apiservices.apiregistration.k8s.io |  | v2.autoscaling |
+| apiservices.apiregistration.k8s.io |  | v2.cilium.io |
+| apiservices.apiregistration.k8s.io |  | v2.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v2alpha1.cilium.io |
+| apiservices.apiregistration.k8s.io |  | v2alpha1.kyverno.io |
+| apiservices.apiregistration.k8s.io |  | v2alpha1.velero.io |
+| apiservices.apiregistration.k8s.io |  | v2beta1.kyverno.io |
+| backupstoragelocations.velero.io | velero | default |
+| certificates.cert-manager.io | cnpg-system | barman-cloud-client |
+| certificates.cert-manager.io | cnpg-system | barman-cloud-server |
+| certificates.cert-manager.io | nats | nats-ca |
+| certificates.cert-manager.io | nats | nats-server-tls |
+| csidrivers.storage.k8s.io |  | dobs.csi.digitalocean.com |
+| databases.postgresql.cnpg.io | onemind-data | onemind-authentik |
+| databases.postgresql.cnpg.io | onemind-data | onemind-cloudtak |
+| databases.postgresql.cnpg.io | onemind-data | onemind-langfuse |
+| databases.postgresql.cnpg.io | onemind-data | onemind-n8n |
+| databases.postgresql.cnpg.io | onemind-data | onemind-onemind |
+| databases.postgresql.cnpg.io | onemind-data | onemind-openfga |
+| databases.postgresql.cnpg.io | onemind-data | onemind-stac |
+| databases.postgresql.cnpg.io | onemind-data | onemind-takml |
+| databases.postgresql.cnpg.io | onemind-data | onemind-thingsboard |
+| ingressclasses.networking.k8s.io |  | nginx |
+| ingressclasses.networking.k8s.io |  | tailscale |
+| issuers.cert-manager.io | cnpg-system | barman-plugin-barman-cloud-selfsigned-issuer |
+| issuers.cert-manager.io | nats | nats-ca-issuer |
+| issuers.cert-manager.io | nats | nats-selfsigned |
+| networkpolicies.networking.k8s.io | agent-fabric | agent-console-npm-egress |
+| networkpolicies.networking.k8s.io | agent-fabric | allow-dns-and-nats-egress |
+| networkpolicies.networking.k8s.io | agent-fabric | allow-tailnet-ingress |
+| networkpolicies.networking.k8s.io | agent-fabric | default-deny |
+| networkpolicies.networking.k8s.io | agent-fabric | gate-outpost |
+| networkpolicies.networking.k8s.io | argocd | argocd-application-controller |
+| networkpolicies.networking.k8s.io | argocd | argocd-notifications-controller |
+| networkpolicies.networking.k8s.io | argocd | argocd-redis |
+| networkpolicies.networking.k8s.io | argocd | argocd-repo-server |
+| networkpolicies.networking.k8s.io | argocd | argocd-server |
+| networkpolicies.networking.k8s.io | auth | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | backstage | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | backstage | portal-redirect |
+| networkpolicies.networking.k8s.io | backstage | postgres-ingress |
+| networkpolicies.networking.k8s.io | clickhouse | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | cloudtak | allow-dns |
+| networkpolicies.networking.k8s.io | cloudtak | api |
+| networkpolicies.networking.k8s.io | cloudtak | default-deny |
+| networkpolicies.networking.k8s.io | cloudtak | events |
+| networkpolicies.networking.k8s.io | cloudtak | retention |
+| networkpolicies.networking.k8s.io | cloudtak | tiles |
+| networkpolicies.networking.k8s.io | feeds | redpanda-connect-no-ingress |
+| networkpolicies.networking.k8s.io | forgejo | default-deny |
+| networkpolicies.networking.k8s.io | forgejo | dns |
+| networkpolicies.networking.k8s.io | forgejo | forgejo |
+| networkpolicies.networking.k8s.io | forgejo | volume-backup |
+| networkpolicies.networking.k8s.io | gatus | gate-outpost |
+| networkpolicies.networking.k8s.io | gatus | gatus-ingress |
+| networkpolicies.networking.k8s.io | github-runner | build-runner-network |
+| networkpolicies.networking.k8s.io | github-runner | hermes-runner-network |
+| networkpolicies.networking.k8s.io | headlamp | default-deny-ingress |
+| networkpolicies.networking.k8s.io | headlamp | gate-outpost |
+| networkpolicies.networking.k8s.io | headlamp | headlamp-from-gate |
+| networkpolicies.networking.k8s.io | headlamp | headlamp-from-portal |
+| networkpolicies.networking.k8s.io | hermes | onemind-hermes |
+| networkpolicies.networking.k8s.io | hermes | onemind-mcp |
+| networkpolicies.networking.k8s.io | hermes | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | home-assistant | default-deny |
+| networkpolicies.networking.k8s.io | home-assistant | dns |
+| networkpolicies.networking.k8s.io | home-assistant | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | home-assistant | web |
+| networkpolicies.networking.k8s.io | karakeep | chrome |
+| networkpolicies.networking.k8s.io | karakeep | default-deny |
+| networkpolicies.networking.k8s.io | karakeep | dns |
+| networkpolicies.networking.k8s.io | karakeep | meilisearch |
+| networkpolicies.networking.k8s.io | karakeep | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | karakeep | public-web-fetch |
+| networkpolicies.networking.k8s.io | karakeep | web |
+| networkpolicies.networking.k8s.io | kube-system | gate-outpost |
+| networkpolicies.networking.k8s.io | langfuse | langfuse-web-clients |
+| networkpolicies.networking.k8s.io | monitoring | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | n8n | default-deny |
+| networkpolicies.networking.k8s.io | n8n | n8n-network |
+| networkpolicies.networking.k8s.io | n8n | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | nats | nats-clients |
+| networkpolicies.networking.k8s.io | nats | nats-leafnodes |
+| networkpolicies.networking.k8s.io | nats | nats-monitoring |
+| networkpolicies.networking.k8s.io | nats | nats-routes |
+| networkpolicies.networking.k8s.io | nats | nats-websocket |
+| networkpolicies.networking.k8s.io | nats | nui |
+| networkpolicies.networking.k8s.io | nats | nui-auth |
+| networkpolicies.networking.k8s.io | nats | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | ntfy | default-deny |
+| networkpolicies.networking.k8s.io | ntfy | dns |
+| networkpolicies.networking.k8s.io | ntfy | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | ntfy | server |
+| networkpolicies.networking.k8s.io | onemind-core | onemind-core-ingress |
+| networkpolicies.networking.k8s.io | onemind-core | openfga-clients |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-authentik |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-backstage |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-cloudtak |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-n8n |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-stac |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-takml |
+| networkpolicies.networking.k8s.io | onemind-data | postgres-ingress-thingsboard |
+| networkpolicies.networking.k8s.io | onetak | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | opencost | gate-outpost |
+| networkpolicies.networking.k8s.io | openremote | backup-egress |
+| networkpolicies.networking.k8s.io | openremote | default-deny |
+| networkpolicies.networking.k8s.io | openremote | idp-config-network |
+| networkpolicies.networking.k8s.io | openremote | keycloak-network |
+| networkpolicies.networking.k8s.io | openremote | manager-network |
+| networkpolicies.networking.k8s.io | openremote | postgresql-network |
+| networkpolicies.networking.k8s.io | openremote | proxy-network |
+| networkpolicies.networking.k8s.io | ops | offsite-copy-egress |
+| networkpolicies.networking.k8s.io | ops | platform-backup-egress |
+| networkpolicies.networking.k8s.io | stac | allow-dns |
+| networkpolicies.networking.k8s.io | stac | api |
+| networkpolicies.networking.k8s.io | stac | api-writer |
+| networkpolicies.networking.k8s.io | stac | browser |
+| networkpolicies.networking.k8s.io | stac | default-deny |
+| networkpolicies.networking.k8s.io | stac | gate-outpost |
+| networkpolicies.networking.k8s.io | stac | migrate |
+| networkpolicies.networking.k8s.io | stac | webodm-sync |
+| networkpolicies.networking.k8s.io | stac-validation | default-deny |
+| networkpolicies.networking.k8s.io | takml | default-deny |
+| networkpolicies.networking.k8s.io | takml | dns |
+| networkpolicies.networking.k8s.io | takml | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | takml | takml-server |
+| networkpolicies.networking.k8s.io | takml | takml-vision-worker |
+| networkpolicies.networking.k8s.io | takserver | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | takserver | tak-lb-proxy-ingress |
+| networkpolicies.networking.k8s.io | takserver | tak-ldap-ingress |
+| networkpolicies.networking.k8s.io | takserver | tak-nats-leaf-ingress |
+| networkpolicies.networking.k8s.io | takserver | takserver-core-ingress |
+| networkpolicies.networking.k8s.io | takserver | takserver-ignite-ingress |
+| networkpolicies.networking.k8s.io | takserver | takserver-postgresql-ingress |
+| networkpolicies.networking.k8s.io | thingsboard | bootstrap-network |
+| networkpolicies.networking.k8s.io | thingsboard | default-deny |
+| networkpolicies.networking.k8s.io | thingsboard | thingsboard-network |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-clickhouse |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-core |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-execute-gate |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-kubernetes |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-mediamtx |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-onemind |
+| networkpolicies.networking.k8s.io | tool-gateway | agentgateway-egress-stac |
+| networkpolicies.networking.k8s.io | tool-gateway | default-deny |
+| networkpolicies.networking.k8s.io | tool-gateway | execute-gate |
+| networkpolicies.networking.k8s.io | tool-gateway | mcp-clickhouse |
+| networkpolicies.networking.k8s.io | tool-gateway | mcp-kubernetes |
+| networkpolicies.networking.k8s.io | trivy-system | trivy-pilot |
+| networkpolicies.networking.k8s.io | vaultwarden | default-deny |
+| networkpolicies.networking.k8s.io | vaultwarden | dns |
+| networkpolicies.networking.k8s.io | vaultwarden | platform-volume-backup-egress |
+| networkpolicies.networking.k8s.io | vaultwarden | web |
+| poddisruptionbudgets.policy | auth | authentik-server |
+| poddisruptionbudgets.policy | backstage | backstage |
+| poddisruptionbudgets.policy | clickhouse | chi-onemind-onemind |
+| poddisruptionbudgets.policy | hermes | onemind-mcp |
+| poddisruptionbudgets.policy | ingress-nginx | ingress-nginx-controller |
+| poddisruptionbudgets.policy | kube-system | cilium-operator |
+| poddisruptionbudgets.policy | kube-system | konnectivity-agent |
+| poddisruptionbudgets.policy | kube-system | kube-dns |
+| poddisruptionbudgets.policy | monitoring | grafana |
+| poddisruptionbudgets.policy | monitoring | prometheus-operator |
+| poddisruptionbudgets.policy | nats | nats |
+| poddisruptionbudgets.policy | onemind-core | onemind-core |
+| poddisruptionbudgets.policy | onemind-data | onemind-data |
+| poddisruptionbudgets.policy | onemind-data | onemind-data-primary |
+| poddisruptionbudgets.policy | takserver | takserver-api |
+| poddisruptionbudgets.policy | takserver | takserver-config |
+| poddisruptionbudgets.policy | takserver | takserver-messaging |
+| poddisruptionbudgets.policy | takserver | takserver-nats |
+| poddisruptionbudgets.policy | takserver | takserver-plugins |
+| proxyclasses.tailscale.com |  | tailscale-default |
+| storageclasses.storage.k8s.io |  | do-block-storage |
+| storageclasses.storage.k8s.io |  | do-block-storage-retain |
+| storageclasses.storage.k8s.io |  | do-block-storage-xfs |
+| storageclasses.storage.k8s.io |  | do-block-storage-xfs-retain |
+| volumesnapshotclasses.snapshot.storage.k8s.io |  | do-block-storage |
+| volumesnapshotclasses.snapshot.storage.k8s.io |  | onemind-backup-retain |
+
+## DigitalOcean Kubernetes node pools (2)
+
+| Pool | Size | Configured count as returned | Nodes returned | Autoscaling | Minimum | Maximum |
+| --- | --- | --- | --- | --- | --- | --- |
+| onemind-ecosystem-cpu | s-8vcpu-32gb-amd | 1 | 1 | True | 1 | 1 |
+| onemind-hub-core-v2 | s-8vcpu-16gb |  | 0 |  |  |  |
+
+## Rotated pod and Job identities (12)
+
+| API resource | Observation | Namespace | Name |
+| --- | --- | --- | --- |
+| jobs.batch | present at capture, not at recheck | ops | health-keeper-29930850 |
+| jobs.batch | present at capture, not at recheck | ops | health-keeper-29930855 |
+| jobs.batch | present at capture, not at recheck | ops | health-keeper-29930860 |
+| jobs.batch | present at recheck, not at capture | ops | health-keeper-29930890 |
+| jobs.batch | present at recheck, not at capture | ops | health-keeper-29930895 |
+| jobs.batch | present at recheck, not at capture | ops | health-keeper-29930900 |
+| pods | present at capture, not at recheck | ops | health-keeper-29930850-gfs8r |
+| pods | present at capture, not at recheck | ops | health-keeper-29930855-qxsxc |
+| pods | present at capture, not at recheck | ops | health-keeper-29930860-cpfmm |
+| pods | present at recheck, not at capture | ops | health-keeper-29930890-cbzj7 |
+| pods | present at recheck, not at capture | ops | health-keeper-29930895-jkjfk |
+| pods | present at recheck, not at capture | ops | health-keeper-29930900-vd2bm |
