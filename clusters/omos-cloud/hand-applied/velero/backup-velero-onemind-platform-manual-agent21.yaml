@@ -1,0 +1,34 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  annotations:
+    velero.io/resource-timeout: 10m0s
+    velero.io/source-cluster-k8s-gitversion: v1.36.5
+    velero.io/source-cluster-k8s-major-version: '1'
+    velero.io/source-cluster-k8s-minor-version: '36'
+  labels:
+    velero.io/schedule-name: velero-onemind-platform
+    velero.io/storage-location: default
+  name: velero-onemind-platform-manual-agent21
+  namespace: velero
+spec:
+  csiSnapshotTimeout: 10m0s
+  defaultVolumesToFsBackup: false
+  excludedClusterScopedResources:
+  - volumesnapshotcontents.snapshot.storage.k8s.io
+  excludedNamespaceScopedResources:
+  - volumesnapshots.snapshot.storage.k8s.io
+  excludedNamespaces:
+  - kube-system
+  - kube-public
+  - kube-node-lease
+  - default
+  - velero
+  includedNamespaces:
+  - '*'
+  itemOperationTimeout: 4h0m0s
+  snapshotMoveData: false
+  snapshotVolumes: false
+  storageLocation: default
+  ttl: 720h
+  volumeGroupSnapshotLabelKey: velero.io/volume-group

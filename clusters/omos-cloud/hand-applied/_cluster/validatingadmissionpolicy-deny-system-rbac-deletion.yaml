@@ -1,0 +1,32 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  labels:
+    c3.doks.digitalocean.com/component: system-validating-admission-policy
+    c3.doks.digitalocean.com/plane: data
+    doks.digitalocean.com/managed: 'true'
+  name: deny-system-rbac-deletion
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    matchPolicy: Equivalent
+    namespaceSelector: {}
+    objectSelector: {}
+    resourceRules:
+    - apiGroups:
+      - rbac.authorization.k8s.io
+      apiVersions:
+      - v1
+      operations:
+      - DELETE
+      resources:
+      - clusterroles
+      - clusterrolebindings
+      - roles
+      - rolebindings
+      scope: '*'
+  validations:
+  - expression: |
+      request.?name.orValue("") == "" || (!request.name.startsWith("system:") && !(request.?namespace.orValue("") == "" && request.name in ["cluster-admin", "admin", "edit", "view"]))
+    message: Deletion of system RBAC resources is not permitted.
+    reason: Forbidden

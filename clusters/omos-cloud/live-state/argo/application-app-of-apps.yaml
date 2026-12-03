@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    onemind.io/standby-syncpolicy: '{"automated":{"prune":true,"selfHeal":true},"syncOptions":["CreateNamespace=true"]}'
+    refresh: hard
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+  name: app-of-apps
+  namespace: argocd
+spec:
+  destination:
+    namespace: argocd
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    directory:
+      exclude: app-of-apps.yaml
+    path: platform/argocd
+    repoURL: https://github.com/onemindos/omos.git
+    targetRevision: main
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true

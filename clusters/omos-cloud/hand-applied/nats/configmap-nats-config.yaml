@@ -1,0 +1,117 @@
+apiVersion: v1
+data:
+  nats.conf: |
+    {
+      "accounts": {
+        "ONEMIND": {
+          "imports": [
+            {
+              "service": {
+                "account": "SYS",
+                "subject": "$SYS.REQ.>"
+              }
+            }
+          ],
+          "jetstream": {
+            "max_consumers": -1,
+            "max_file": -1,
+            "max_mem": -1,
+            "max_streams": -1
+          },
+          "users": [
+            {
+              "password": "<REDACTED-BCRYPT-HASH>",
+              "user": "onemind"
+            }
+          ]
+        },
+        "SYS": {
+          "exports": [
+            {
+              "accounts": [
+                "ONEMIND"
+              ],
+              "service": "$SYS.REQ.>"
+            }
+          ],
+          "users": [
+            {
+              "password": "<REDACTED-BCRYPT-HASH>",
+              "user": "sys"
+            },
+            {
+              "password": "<REDACTED-BCRYPT-HASH>",
+              "user": "monitor"
+            }
+          ]
+        }
+      },
+      "cluster": {
+        "name": "nats",
+        "no_advertise": true,
+        "port": 6222,
+        "routes": [
+          "tls://nats-0.nats-headless.nats.svc.cluster.local:6222",
+          "tls://nats-1.nats-headless.nats.svc.cluster.local:6222",
+          "tls://nats-2.nats-headless.nats.svc.cluster.local:6222"
+        ],
+        "tls": {
+          "ca_file": "/etc/nats-ca-cert/ca.crt",
+          "cert_file": "/etc/nats-certs/cluster/tls.crt",
+          "key_file": "/etc/nats-certs/cluster/tls.key"
+        }
+      },
+      "http_port": 8222,
+      "jetstream": {
+        "max_file_store": 18Gi,
+        "max_memory_store": 0,
+        "store_dir": "/data"
+      },
+      "lame_duck_duration": "30s",
+      "lame_duck_grace_period": "10s",
+      "leafnodes": {
+        "authorization": {
+          "users": [
+            {
+              "account": "ONEMIND",
+              "password": "<REDACTED-BCRYPT-HASH>",
+              "user": "leaf_tak"
+            }
+          ]
+        },
+        "no_advertise": true,
+        "port": 7422,
+        "tls": {
+          "ca_file": "/etc/nats-ca-cert/ca.crt",
+          "cert_file": "/etc/nats-certs/leafnodes/tls.crt",
+          "key_file": "/etc/nats-certs/leafnodes/tls.key"
+        }
+      },
+      "pid_file": "/var/run/nats/nats.pid",
+      "port": 4222,
+      "server_name": $SERVER_NAME,
+      "system_account": "SYS",
+      "tls": {
+        "ca_file": "/etc/nats-ca-cert/ca.crt",
+        "cert_file": "/etc/nats-certs/nats/tls.crt",
+        "key_file": "/etc/nats-certs/nats/tls.key"
+      },
+      "websocket": {
+        "no_tls": true,
+        "port": 8080
+      }
+    }
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: nats
+    meta.helm.sh/release-namespace: nats
+  labels:
+    app.kubernetes.io/component: nats
+    app.kubernetes.io/instance: nats
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nats
+    app.kubernetes.io/version: 2.14.2
+    helm.sh/chart: nats-2.14.2
+  name: nats-config
+  namespace: nats

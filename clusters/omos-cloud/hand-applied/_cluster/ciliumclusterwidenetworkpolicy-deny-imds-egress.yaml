@@ -1,0 +1,21 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  labels:
+    c3.doks.digitalocean.com/component: cilium-data-plane-network-policy
+    c3.doks.digitalocean.com/plane: data
+    doks.digitalocean.com/managed: 'true'
+  name: deny-imds-egress
+spec:
+  description: Denies all pod egress traffic to the Instance Metadata Service
+  egressDeny:
+  - toCIDR:
+    - 169.254.169.254/32
+  enableDefaultDeny:
+    egress: false
+  endpointSelector:
+    matchExpressions:
+    - key: doks.digitalocean.com/allow-imds-egress
+      operator: NotIn
+      values:
+      - 'true'

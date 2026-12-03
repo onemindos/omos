@@ -1,0 +1,12 @@
+apiVersion: tailscale.com/v1alpha1
+kind: ProxyGroup
+metadata:
+  finalizers:
+  - tailscale.com/finalizer
+  name: egress
+spec:
+  hostnamePrefix: onemind-egress
+  replicas: 1
+  tags:
+  - tag:k8s
+  type: egress
