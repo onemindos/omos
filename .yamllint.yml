@@ -8,6 +8,8 @@ ignore: |
   platform/parked/**/charts/**/templates/**
   platform/parked/**/live-export/**
   platform/parked/matrix/**
+  # Raw, verbatim exports of the live omos-cloud cluster kept for the record (2026-12-03), like live-export above.
+  clusters/omos-cloud/hand-applied/**
 
 rules:
   line-length:
