@@ -1,0 +1,27 @@
+apiVersion: velero.io/v1
+kind: Backup
+metadata:
+  annotations:
+    velero.io/resource-timeout: 10m0s
+    velero.io/source-cluster-k8s-gitversion: v1.36.5
+    velero.io/source-cluster-k8s-major-version: '1'
+    velero.io/source-cluster-k8s-minor-version: '36'
+  generateName: pre-nodes-down-20261116-
+  labels:
+    velero.io/storage-location: default
+  name: pre-nodes-down-20261116-p4zm7
+  namespace: velero
+spec:
+  csiSnapshotTimeout: 10m0s
+  defaultVolumesToFsBackup: false
+  excludedClusterScopedResources:
+  - volumesnapshotcontents.snapshot.storage.k8s.io
+  excludedNamespaceScopedResources:
+  - volumesnapshots.snapshot.storage.k8s.io
+  includedNamespaces:
+  - '*'
+  itemOperationTimeout: 4h0m0s
+  snapshotMoveData: false
+  storageLocation: default
+  ttl: 720h0m0s
+  volumeGroupSnapshotLabelKey: velero.io/volume-group

@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  namespace: argocd
+spec:
+  clusterResourceWhitelist:
+  - group: '*'
+    kind: '*'
+  destinations:
+  - namespace: '*'
+    server: '*'
+  roles:
+  - description: Read-only OneMind Backstage deployment views
+    name: onemind-portal
+    policies:
+    - p, proj:default:onemind-portal, applications, get, default/*, allow
+  sourceRepos:
+  - '*'

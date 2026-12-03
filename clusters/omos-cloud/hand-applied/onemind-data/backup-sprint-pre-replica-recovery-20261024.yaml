@@ -1,0 +1,14 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Backup
+metadata:
+  labels:
+    cnpg.io/cluster: onemind-data
+  name: sprint-pre-replica-recovery-20261024
+  namespace: onemind-data
+spec:
+  cluster:
+    name: onemind-data
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+  target: primary

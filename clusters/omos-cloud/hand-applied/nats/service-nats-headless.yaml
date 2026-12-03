@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: nats
+    meta.helm.sh/release-namespace: nats
+  labels:
+    app.kubernetes.io/component: nats
+    app.kubernetes.io/instance: nats
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nats
+    app.kubernetes.io/version: 2.14.2
+    helm.sh/chart: nats-2.14.2
+  name: nats-headless
+  namespace: nats
+spec:
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - appProtocol: tls
+    name: nats
+    port: 4222
+    protocol: TCP
+    targetPort: nats
+  - appProtocol: tls
+    name: leafnodes
+    port: 7422
+    protocol: TCP
+    targetPort: leafnodes
+  - appProtocol: http
+    name: websocket
+    port: 8080
+    protocol: TCP
+    targetPort: websocket
+  - appProtocol: tls
+    name: cluster
+    port: 6222
+    protocol: TCP
+    targetPort: cluster
+  - appProtocol: http
+    name: monitor
+    port: 8222
+    protocol: TCP
+    targetPort: monitor
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/component: nats
+    app.kubernetes.io/instance: nats
+    app.kubernetes.io/name: nats
+  sessionAffinity: None
+  type: ClusterIP

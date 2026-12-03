@@ -1,0 +1,36 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    tailscale.com/managed: 'true'
+    tailscale.com/parent-resource: egress
+    tailscale.com/parent-resource-type: proxygroup
+  name: egress
+  namespace: tailscale
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resourceNames:
+  - egress-0-config
+  - egress-0
+  resources:
+  - secrets
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+  - get

@@ -1,0 +1,11 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Backup
+metadata:
+  name: stac-sync-preflight-20261028
+  namespace: onemind-data
+spec:
+  cluster:
+    name: onemind-data
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
