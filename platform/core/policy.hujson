@@ -14,6 +14,9 @@
 	"tagOwners": {
 		"tag:k8s-operator": [],
 		"tag:k8s":          ["tag:k8s-operator"],
+		// The Backstage portal running from ~/onemind-backstage-local (2026-12-08). Added first, on its own,
+		// so the device can be tagged before the access rule (omos#858) lands.
+		"tag:backstage":    ["group:admins"],
 	},
 
 	// Auto-approve services advertised by operator-managed proxies (tag:k8s),
