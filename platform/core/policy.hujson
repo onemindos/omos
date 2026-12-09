@@ -1,9 +1,10 @@
 // Tailnet policy for omos. GitOps: a PR shows the difference from the live policy and runs the tests at the
 // bottom; a merge to main applies it (.github/workflows/tailscale.yml).
 //
-// Rule of thumb: you (every device signed in as you) reach everything. Cluster proxies (tag:k8s) reach only
-// the specific machines and ports they are configured for. Nothing else is open, and Funnel (public exposure)
-// is off.
+// Rule of thumb: you (every device signed in as you) reach everything except Backstage. Backstage
+// (tag:backstage) is reachable only from your Mac, phone and two Dells, because it signs in everyone who
+// reaches it as admin. Cluster proxies (tag:k8s) reach only the specific machines and ports they are
+// configured for. Nothing else is open, and Funnel (public exposure) is off.
 {
 	"groups": {
 		// The only human on the tailnet.
@@ -14,6 +15,9 @@
 	"tagOwners": {
 		"tag:k8s-operator": [],
 		"tag:k8s":          ["tag:k8s-operator"],
+		// The Backstage portal running from ~/onemind-backstage-local (2026-12-08). Its own sign-in is
+		// automatic, so Tailscale is its only access control: see grant 4.
+		"tag:backstage":    ["group:admins"],
 	},
 
 	// Auto-approve services advertised by operator-managed proxies (tag:k8s),
@@ -31,6 +35,12 @@
 		"omos-s24":       "100.121.191.94",
 		"omos-ha":        "100.64.25.12",
 		"omos-dell":      "100.124.33.13",
+		// Your other Dell, and two of your devices that must not reach Backstage (used in tests).
+		"omos-dell-edge": "100.98.112.88",
+		"omos-tv":        "100.77.180.49",
+		"r530-lab":       "100.103.18.119",
+		// The Backstage portal (tag:backstage).
+		"backstage":      "100.119.116.103",
 		// Cluster services on the tailnet (operator proxies).
 		"argocd":         "100.121.32.110",
 		"onemind-auth":   "100.98.186.54",
@@ -43,10 +53,12 @@
 	},
 
 	"grants": [
-		// 1. You: every device signed in as you reaches everything (admin UIs, NATS leaf port, TAK, your machines).
+		// 1. You: every device signed in as you reaches your own devices and every cluster service (admin UIs,
+		//    NATS leaf port, TAK, your machines). The destinations are listed instead of "*" so that
+		//    tag:backstage is left out: grants only add access, so "*" here would undo grant 4.
 		{
 			"src": ["group:admins"],
-			"dst": ["*"],
+			"dst": ["autogroup:member", "tag:k8s", "tag:k8s-operator"],
 			"ip":  ["*"],
 		},
 
@@ -81,6 +93,14 @@
 			"dst": ["argocd", "onemind-auth"],
 			"ip":  ["tcp:443"],
 		},
+
+		// 4. Backstage: only your Mac, phone and two Dells, HTTPS only. Everyone who reaches it is signed in
+		//    as admin, so add a device here only if it should have that.
+		{
+			"src": ["omos-mbp", "omos-s24", "omos-dell", "omos-dell-edge"],
+			"dst": ["tag:backstage"],
+			"ip":  ["tcp:443"],
+		},
 	],
 
 	// Tailscale SSH: you can SSH into your own devices.
@@ -106,7 +126,30 @@
 			// Cluster proxies reach only what they are configured for, and none of the admin tools.
 			"src":    "tag:k8s",
 			"accept": ["omos-mbp:22", "omos-ha:8123", "omos-s24:8022", "omos-dell:22", "argocd:443", "onemind-auth:443"],
-			"deny":   ["headlamp:443", "grafana:443", "opencost:443", "hermes-agent:443", "omos-nats:7422", "omos-mbp:5900", "omos-ha:22", "omos-s24:22", "omos-s24:5555", "omos-dell:3389", "omos-dell:5985"],
+			"deny":   ["headlamp:443", "grafana:443", "opencost:443", "hermes-agent:443", "omos-nats:7422", "omos-mbp:5900", "omos-ha:22", "omos-s24:22", "omos-s24:5555", "omos-dell:3389", "omos-dell:5985", "backstage:443"],
+		},
+		{
+			// Backstage: your Mac, phone and Dells get in, on HTTPS only.
+			"src":    "omos-mbp",
+			"accept": ["backstage:443"],
+			"deny":   ["backstage:22", "backstage:7007"],
+		},
+		{
+			"src":    "omos-s24",
+			"accept": ["backstage:443"],
+		},
+		{
+			"src":    "omos-dell-edge",
+			"accept": ["backstage:443"],
+		},
+		{
+			// Your other devices do not.
+			"src":    "omos-tv",
+			"deny":   ["backstage:443"],
+		},
+		{
+			"src":    "r530-lab",
+			"deny":   ["backstage:443"],
 		},
 	],
 }
