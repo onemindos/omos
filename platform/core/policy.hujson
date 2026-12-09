@@ -55,10 +55,11 @@
 	"grants": [
 		// 1. You: every device signed in as you reaches your own devices and every cluster service (admin UIs,
 		//    NATS leaf port, TAK, your machines). The destinations are listed instead of "*" so that
-		//    tag:backstage is left out: grants only add access, so "*" here would undo grant 4.
+		//    tag:backstage is left out: grants only add access, so "*" here would undo grant 4. grafana,
+		//    headlamp, opencost and hermes-agent are named because they are not tagged devices.
 		{
 			"src": ["group:admins"],
-			"dst": ["autogroup:member", "tag:k8s", "tag:k8s-operator"],
+			"dst": ["autogroup:member", "tag:k8s", "tag:k8s-operator", "grafana", "headlamp", "opencost", "hermes-agent"],
 			"ip":  ["*"],
 		},
 
