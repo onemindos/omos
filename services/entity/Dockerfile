@@ -1,5 +1,5 @@
 # omos entity service. Base images pinned by digest (resolved 2026-10-29).
-FROM golang:1.26-alpine@sha256:a2012b4a1d1f9f7e9f44e0d39b805a901e856b1dd80b4e6ee4338db547050308 AS build
+FROM golang:1.26-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
