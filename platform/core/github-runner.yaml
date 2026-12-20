@@ -65,7 +65,7 @@ spec:
             - name: work
               mountPath: /tmp/runner/work
         - name: dind
-          image: docker.io/library/docker@sha256:d035bd30886e451b2727ef3cdb9af9a5c537a10d4bc5d18c08d0ffa597e46aeb
+          image: docker.io/library/docker@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
           args:
             - dockerd
             - --host=unix:///var/run/docker.sock
