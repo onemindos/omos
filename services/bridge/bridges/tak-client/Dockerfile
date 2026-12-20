@@ -1,6 +1,6 @@
 # omos tak-client (TAK Server streaming client bridge). Base images pinned by digest
 # (same digests as services/entity/Dockerfile on feat/entity-service, resolved 2026-10-29).
-FROM golang:1.26-alpine@sha256:a2012b4a1d1f9f7e9f44e0d39b805a901e856b1dd80b4e6ee4338db547050308 AS build
+FROM golang:1.26-alpine@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
