@@ -8,7 +8,7 @@
     <array>
         <string>/opt/homebrew/bin/nats-server</string>
         <string>-c</string>
-        <string>/Users/zeus/nats-server.conf</string>
+        <string>/Users/zeus/nats-data/nats-server.conf</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
