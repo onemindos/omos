@@ -59,8 +59,9 @@ lessons below before it goes on the network.
 1. Install: `brew install nats-server nats-io/nats-tools/nats`
 2. Create `~/nats-data` with mode 700.
 3. Copy [`nats-server.conf`](nats-server.conf) to `~/nats-data/nats-server.conf`, change the
-   leaf `urls` to the hub, and replace `LEAF_USER`, `LEAF_PASSWORD`, `ACCOUNT_USER` and
-   `ACCOUNT_PASSWORD` (credentials: see below).
+   leaf `urls` to the hub, and replace `LEAF_USER`, `LEAF_PASSWORD`, `SYS_USER`,
+   `SYS_PASSWORD`, `ACCOUNT_USER` and `ACCOUNT_PASSWORD` (credentials: see below). The two
+   account users must differ; `no_auth_user` names the `OMOS` one.
 4. Install and start the launch job:
    ```bash
    cp launchd/com.nats.server.plist ~/Library/LaunchAgents/
